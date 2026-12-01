@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#b5d8c9"></rect><text x="50" y="58" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#1a1916" text-anchor="middle">R</text></svg></template>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RESONA INTERIOR — Live in your voice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --bg:#fffbf2;
+    --ink:#1a1916;
+    --ink-2:rgba(26,25,22,.74);
+    --ink-3:rgba(26,25,22,.5);
+    --line:rgba(26,25,22,.18);
+    --line-2:rgba(26,25,22,.1);
+    --display:'Instrument Serif',serif;
+    --kr:'Pretendard',system-ui,sans-serif;
+    --ph:rgba(26,25,22,.045);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--kr);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+  ::selection{background:var(--ink);color:var(--bg);}
+
+  /* placeholder */
+  .ph{position:relative;background:var(--ph);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .ph::after{content:"";position:absolute;inset:0;background-image:linear-gradient(135deg,transparent 46%,var(--line-2) 46%,var(--line-2) 54%,transparent 54%);background-size:18px 18px;opacity:.5;}
+  .ph .ph-lbl{position:relative;z-index:1;font-family:var(--kr);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);text-align:center;line-height:1.6;background:var(--bg);padding:7px 14px;border:1px solid var(--line);}
+
+  /* NAV */
+  nav.top{position:fixed;top:0;left:0;right:0;z-index:200;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 36px;background:#fffbf2;border-bottom:1px solid var(--line-2);}
+  .nav-l{display:flex;gap:28px;font-family:var(--kr);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);font-weight:500;}
+  .nav-l a:hover{opacity:.5;}
+  .nav-r .icon{font-size:18px;color:var(--ink);}
+  .nav-r .icon:hover{opacity:.5;}
+  .brand-mini{font-family:var(--display);font-size:18px;letter-spacing:.16em;text-transform:uppercase;text-align:center;text-indent:.16em;color:var(--ink);}
+  .nav-r{display:flex;justify-content:flex-end;align-items:center;gap:16px;}
+  .nav-studio{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-family:var(--kr);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;white-space:nowrap;transition:.2s;}
+  .nav-studio:hover{opacity:.82;}
+  .nav-studio .dot{width:6px;height:6px;border-radius:50%;background:#b5d8c9;box-shadow:0 0 0 3px rgba(181,216,201,.3);animation:navPulse 2s ease-in-out infinite;}
+  @keyframes navPulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .toggle{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;font-family:var(--kr);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;white-space:nowrap;}
+  .toggle a{padding:8px 16px;transition:.2s;color:var(--ink);white-space:nowrap;}
+  .toggle a.on{background:var(--ink);color:var(--bg);}
+  .toggle a:not(.on):hover{background:rgba(26,25,22,.07);}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 34px;}
+  .eyebrow{font-family:var(--kr);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:10px;align-items:center;margin-bottom:34px;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--ink-3);}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;padding:118px 0 84px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;}
+  .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;}
+  .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;}
+  .hero-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,14,.42) 0%,rgba(20,18,14,.18) 30%,rgba(20,18,14,.3) 62%,rgba(20,18,14,.6) 100%);}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,16,13,.62) 0%,rgba(18,16,13,.34) 34%,rgba(18,16,13,0) 62%);}
+  /* RESONA 워드마크 (Instrument Serif 텍스트 + 캔버스 음파) — 의류 사이트와 동일 배치 */
+  .wave-wordmark{position:relative;z-index:3;width:min(78vw,1080px);aspect-ratio:3.6/1;margin:0 auto;filter:drop-shadow(0 2px 18px rgba(255,251,242,.72));}
+  .wave-wordmark canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .wave-wordmark .liquid-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;font-family:var(--display);font-weight:400;font-size:clamp(56px,9vw,140px);line-height:1;letter-spacing:.14em;color:#fff;text-align:center;white-space:nowrap;text-transform:uppercase;pointer-events:none;will-change:opacity;text-shadow:0 2px 24px rgba(0,0,0,.28);}
+  .wave-wordmark .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media (max-width:680px){ .wave-wordmark{width:min(95vw,800px);aspect-ratio:3.4/1;} }
+  .hero-tagline{position:relative;z-index:3;text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(15px,1.5vw,22px);color:rgba(255,255,255,.92);padding:0 40px;margin-top:-4px;letter-spacing:.04em;text-shadow:0 1px 16px rgba(0,0,0,.3);}
+  .hero-info{position:relative;z-index:4;max-width:460px;margin-top:50px;padding:0 40px;}
+  .hero-info .who{font-family:var(--display);font-size:20px;letter-spacing:.32em;color:#fff;margin-bottom:16px;text-transform:uppercase;text-shadow:0 1px 14px rgba(0,0,0,.3);}
+  .hero-info p{font-family:var(--kr);font-size:14px;line-height:1.8;color:rgba(255,255,255,.88);margin-bottom:26px;text-shadow:0 1px 12px rgba(0,0,0,.28);}
+  .hero-cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .hero-info .cta{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;padding:15px 32px;border-radius:999px;border:1px solid #fff;white-space:nowrap;transition:.25s;background:transparent;color:#fff;}
+  .hero-info .cta:hover{background:#fff;color:var(--ink);}
+
+  /* marquee */
+  .marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;}
+  .marq-track{display:flex;white-space:nowrap;animation:mq 38s linear infinite;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);}
+  .marq-track span{padding-right:18px;}
+  .marq-track .s{color:var(--ink-3);padding-right:18px;}
+  @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* generic section */
+  .sec{padding:110px 0;border-top:1px solid var(--line);}
+  .sec h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(40px,5.5vw,84px);line-height:1;}
+  .sec .lead{font-size:14px;line-height:1.85;color:var(--ink-2);max-width:640px;margin-top:18px;}
+  .sec .note{font-size:12.5px;line-height:1.8;color:var(--ink);margin-top:30px;padding-left:18px;border-left:2px solid var(--ink);max-width:740px;}
+  .sec .note b{font-weight:600;}
+
+  /* about grid */
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:start;}
+  .about-grid h2{font-size:clamp(46px,6vw,92px);}
+  .about-grid .body{font-size:15px;line-height:1.95;max-width:520px;}
+  .about-grid .body p+p{margin-top:18px;}
+  .about-grid .body strong{font-weight:600;}
+  .about-grid .body em{font-family:var(--display);font-style:italic;font-size:1.08em;}
+
+  /* translation (voice -> interior) */
+  .trans{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:46px;}
+  .trans-c{padding:28px 22px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .trans-c .idx{font-size:11px;letter-spacing:.1em;color:var(--ink-3);}
+  .trans-c .en{font-family:var(--display);font-style:italic;font-size:24px;margin-top:16px;line-height:1;}
+  .trans-c .kr{font-size:12.5px;font-weight:600;margin-top:8px;}
+  .trans-c .ds{font-size:11.5px;color:var(--ink-2);margin-top:11px;line-height:1.65;}
+
+  /* CATEGORIES */
+  .cat-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
+  .cat{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:stretch;padding:70px 0;border-bottom:1px solid var(--line);}
+  .cat:nth-child(even){grid-template-columns:1.15fr 1fr;}
+  .cat:nth-child(even) .cat-txt{order:2;}
+  .cat-txt{align-self:center;}
+  .cat-img{aspect-ratio:4/3;}
+  .cat-img.ph{align-self:center;}
+  .cat-img:not(.ph){aspect-ratio:auto;height:100%;display:flex;align-items:center;justify-content:center;}
+  .cat-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cat-img:not(.ph) img{width:100%;height:100%;object-fit:cover;}
+  .cat-no{font-family:var(--display);font-style:italic;font-size:20px;color:var(--ink-3);}
+  .cat-txt h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(34px,4vw,60px);line-height:1;margin-top:14px;}
+  .cat-txt .en{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-top:14px;}
+  .cat-txt p{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin-top:18px;max-width:440px;}
+  .cat-items{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .cat-items span{font-size:10.5px;letter-spacing:.03em;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;}
+  .cat-map{margin-top:22px;font-size:11.5px;color:var(--ink);padding-left:14px;border-left:2px solid var(--ink);line-height:1.7;max-width:440px;}
+
+  /* process */
+  .how-flow{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);margin-top:46px;}
+  .how-step{padding:30px 20px 38px;border-right:1px solid var(--line);}
+  .how-step:last-child{border-right:0;}
+  .how-step .no{font-size:40px;font-weight:300;color:var(--line);line-height:1;}
+  .how-step .en{font-size:12px;font-weight:700;letter-spacing:.14em;margin-top:16px;}
+  .how-step .krn{font-size:11px;color:var(--ink-3);margin-top:4px;}
+  .how-step .ds{font-size:11.5px;color:var(--ink-2);line-height:1.7;margin-top:14px;}
+
+  /* drop */
+  .drop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;}
+  .drop-card{border:1px solid var(--line);}
+  .drop-card .img{aspect-ratio:1/1;}
+  .drop-card .img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .drop-card .cap{padding:18px 18px 22px;}
+  .drop-card .cap .t{font-family:var(--display);font-style:italic;font-size:22px;line-height:1;}
+  .drop-card .cap .m{font-size:11px;letter-spacing:.06em;color:var(--ink-3);margin-top:10px;text-transform:uppercase;}
+  .drop-card .cap .pr{font-size:13px;color:var(--ink);margin-top:12px;font-weight:500;}
+
+  /* contact band */
+  .band{border-top:1px solid var(--ink);padding:90px 0;}
+  .band h2{font-family:var(--display);font-style:italic;font-size:clamp(40px,6vw,88px);line-height:1;}
+  .band p{font-size:13.5px;color:var(--ink-2);margin-top:18px;}
+  .band form{display:flex;gap:12px;margin-top:30px;max-width:520px;flex-wrap:wrap;}
+  .band input{flex:1;min-width:240px;padding:15px 20px;border:1px solid var(--ink);border-radius:999px;background:transparent;font:inherit;font-size:13px;}
+  .band button{padding:15px 30px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--bg);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:70px 0 50px;}
+  .fbig{font-family:var(--display);font-style:italic;font-size:clamp(36px,6vw,84px);line-height:1;text-align:center;margin-bottom:56px;}
+  .fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;}
+  .fgrid .fb{font-family:var(--display);font-size:22px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;}
+  .fgrid p{font-size:12.5px;line-height:1.8;color:var(--ink-2);max-width:300px;}
+  .fcol b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px;font-weight:600;}
+  .fcol a{display:block;font-size:13px;color:var(--ink-2);margin-bottom:9px;}
+  .fcol a:hover{color:var(--ink);}
+  .flegal{display:flex;justify-content:space-between;margin-top:54px;padding-top:22px;border-top:1px solid var(--line-2);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);}
+
+  @media (max-width:900px){
+    .nav-l{display:none;}
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .trans,.drop-grid{grid-template-columns:1fr 1fr;}
+    .how-flow{grid-template-columns:1fr 1fr;}
+    .how-step{border-bottom:1px solid var(--line);}
+    .cat,.cat:nth-child(even){grid-template-columns:1fr;gap:30px;}
+    .cat:nth-child(even) .cat-txt{order:0;}
+    .hero-row{flex-direction:column;align-items:flex-start;}
+    .fgrid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    nav.top{padding:11px 16px;grid-template-columns:auto 1fr auto;gap:8px;}
+    .wrap{padding:0 18px;}
+    .hero{min-height:88vh;padding:96px 0 60px;}
+    .hero-info{margin-top:32px;padding:0 18px;max-width:none;}
+    .hero-tagline{padding:0 18px;}
+    .sec{padding:64px 0;}
+    .trans,.drop-grid,.how-flow,.fgrid{grid-template-columns:1fr;}
+    .how-step{border-right:0;}
+    .cat{padding:44px 0;gap:22px;}
+    .about-grid{gap:28px;}
+    .fbig{margin-bottom:34px;}
+    .flegal{flex-direction:column;gap:8px;}
+  }
+  /* ============ INTERIOR STUDIO OVERLAY (의류 스튜디오 임베드) ============ */
+  body.istudio-open{overflow:hidden;}
+  #iStudioOverlay{position:fixed;inset:0;z-index:600;background:#fffbf2;display:none;flex-direction:column;}
+  body.istudio-open #iStudioOverlay{display:flex;}
+  .iso-bar{display:flex;align-items:center;gap:20px;padding:12px 22px;border-bottom:1px solid var(--line);background:#fffbf2;}
+  .iso-back{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;}
+  .iso-back:hover{color:var(--ink);}
+  .iso-title{font-family:var(--display);font-size:19px;letter-spacing:.16em;text-transform:uppercase;text-indent:.16em;white-space:nowrap;}
+  .iso-hint{font-size:11.5px;color:var(--ink-3);margin-left:auto;white-space:nowrap;}
+  .iso-hint b{color:var(--ink-2);font-weight:600;}
+  .iso-frame-wrap{flex:1;min-height:0;position:relative;background:#fafafa;}
+  .iso-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--ink-3);font-size:13px;letter-spacing:.04em;z-index:0;}
+  .iso-loading .sp{width:30px;height:30px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:isoSpin .8s linear infinite;}
+  @keyframes isoSpin{to{transform:rotate(360deg);}}
+  #iStudioFrame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .2s;}
+  #iStudioFrame.ready{opacity:1;}
+  @media (max-width:760px){.iso-hint{display:none;} .iso-title{font-size:16px;}}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="nav-l">
+    <a href="#about">about</a>
+    <a href="#categories">collection</a>
+    <a href="interior-studio-frame.html">studio</a>
+    <a href="interior-studio-frame.html#community">community</a>
+  </div>
+  <a class="brand-mini" href="index.html">Resona</a>
+  <div class="nav-r">
+    <div class="toggle">
+      <a href="Liquid%20Voice%20(6).html">의류</a>
+      <a class="on" href="interior.html">인테리어</a>
+      
+    </div>
+    <a href="#" class="icon" title="검색">⌕</a>
+    <a href="#" class="icon" title="좋아요">♡</a>
+    <a class="nav-studio" href="interior-studio-frame.html"><span class="dot"></span>Studio →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" data-screen-label="01 Hero">
+  <div class="hero-bg"><img width="1916" height="821" decoding="async" loading="lazy" src="assets/web/r09.webp" alt="보이스 패턴 블루 리빙룸" style="object-position:center 40%;" /></div>
+  <div class="wave-wordmark" role="img" aria-label="RESONA">
+    <canvas id="waveCanvas"></canvas>
+    <h1 class="liquid-text" id="liquidText">RESONA</h1>
+    <span class="sr">RESONA</span>
+  </div>
+  <p class="hero-tagline">— 입던 목소리를, 이제 머무는 공간으로. —</p>
+  <div class="hero-info">
+    <div class="who">Live in your voice</div>
+    <p>RESONA INTERIOR는 의류와 같은 Voice DNA 엔진을 사용해, 당신의 목소리를 공간의 표면과 사물로 옮기는 리빙 컬렉션입니다. 패브릭의 결, 도자의 유약, 조명의 빛까지 — 목소리가 집 안에 머뭅니다.</p>
+    <div class="hero-cta-row">
+      <a class="cta" href="interior-studio-frame.html">🎙 스튜디오 시작 →</a>
+      <a class="cta" href="#categories" style="background:transparent;">컬렉션 보기</a>
+    </div>
+  </div>
+</header>
+
+<div class="marq">
+  <div class="marq-track">
+    <span>VOICE INTO SPACE</span><span class="s">/</span><span>SOFT TECH LIVING</span><span class="s">/</span><span>NEVER REPEATED</span><span class="s">/</span><span>SURFACE AS DATA</span><span class="s">/</span><span>MADE-TO-ORDER</span><span class="s">/</span>
+    <span>VOICE INTO SPACE</span><span class="s">/</span><span>SOFT TECH LIVING</span><span class="s">/</span><span>NEVER REPEATED</span><span class="s">/</span><span>SURFACE AS DATA</span><span class="s">/</span><span>MADE-TO-ORDER</span><span class="s">/</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="sec" data-screen-label="02 About">
+  <div class="wrap">
+    <div class="eyebrow">02 / About — 인테리어 컬렉션 정의</div>
+    <div class="about-grid">
+      <div><h2>Live in your <em>voice.</em></h2></div>
+      <div class="body">
+        <p>의류 컬렉션이 목소리를 <strong>입는 텍스타일</strong>로 구현했다면, 인테리어 컬렉션은 같은 데이터를 <strong>머무는 공간</strong>으로 확장합니다. 동일한 Voice DNA 다섯 특징이 패브릭의 직조, 도자의 유약, 벽의 패턴, 빛의 결로 번역됩니다.</p>
+        <p>한 사람의 목소리에서 출발한 단 하나의 패턴이 쿠션 위에, 화병 표면에, 벽 한 면에 머뭅니다. 화면을 넘어 실제 사물로 제작되는 <em>Soft Tech Living.</em></p>
+        <p>정해진 소품을 고르는 것이 아니라, 내 목소리로 공간의 분위기를 직접 짓는 일 — RESONA가 제안하는 새로운 리빙의 방식입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -> SPACE -->
+<section id="translate" class="sec" data-screen-label="03 Voice to Space">
+  <div class="wrap">
+    <div class="eyebrow">03 / Voice → Space — 같은 DNA, 다른 표면</div>
+    <h2>One DNA, <em>new surfaces.</em></h2>
+    <p class="lead">의류에서 색·광택·역동·밀도를 결정하던 다섯 특징이, 인테리어에서는 공간의 네 가지 표면 언어로 옮겨집니다.</p>
+    <div class="trans">
+      <div class="trans-c"><div class="idx">A</div><div class="en">Pattern</div><div class="kr">표면 · 패턴</div><div class="ds">Pitch·Variance가 패브릭과 벽지의 색과 무늬의 흐름을 결정합니다.</div></div>
+      <div class="trans-c"><div class="idx">B</div><div class="en">Glaze</div><div class="kr">유약 · 광택</div><div class="ds">Brightness가 도자와 타일 표면의 광택·투명도로 번역됩니다.</div></div>
+      <div class="trans-c"><div class="idx">C</div><div class="en">Form</div><div class="kr">형태 · 밀도</div><div class="ds">Breath의 여백·밀도가 사물의 비례와 패널 구성으로 이어집니다.</div></div>
+      <div class="trans-c"><div class="idx">D</div><div class="en">Light</div><div class="kr">빛 · 강세</div><div class="ds">Energy가 조명의 세기와 빛이 번지는 결을 결정합니다.</div></div>
+    </div>
+    <p class="note">엔진은 그대로, 결과만 달라집니다 — <b>같은 목소리</b>로 만든 의류 패턴과 인테리어 소품은 하나의 시리즈로 묶입니다.</p>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="sec" data-screen-label="04 Collection">
+  <div class="wrap">
+    <div class="eyebrow">04 / Collection — 5개 핵심 카테고리</div>
+    <h2>Five <em>living</em> objects.</h2>
+    <p class="lead" style="margin-bottom:36px;">목소리에서 생성된 하나의 패턴이 다섯 갈래의 리빙 오브제로 제작됩니다. 각 카테고리는 같은 Voice DNA를 서로 다른 소재와 표면으로 구현합니다.</p>
+    <div class="cat-head"><span>Category</span><span>Made-to-order · SS26</span></div>
+
+    <div class="cat">
+      <div class="cat-txt">
+        <div class="cat-no">01</div>
+        <h3>쿠션 · 패브릭</h3>
+        <div class="en">Cushion · Curtain · Rug</div>
+        <p>보이스 패턴을 직조와 디지털 프린트로 옮긴 가장 기본적인 표면. 쿠션 커버부터 커튼, 러그까지 공간의 결을 만듭니다.</p>
+        <div class="cat-items"><span>쿠션 커버</span><span>커튼</span><span>러그</span><span>블랭킷</span></div>
+        <div class="cat-map">Voice DNA → <b>Pattern</b> · 색과 무늬의 흐름</div>
+      </div>
+      <div class="cat-img"><img width="1086" height="1448" decoding="async" loading="lazy" src="assets/web/r10.webp" alt="보이스 패턴 쿠션 목업" /></div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-img"><img width="1254" height="1254" decoding="async" loading="lazy" src="assets/web/r11.webp" alt="보이스 패턴 블루 벽지·월아트 목업" /></div>
+      <div class="cat-txt">
+        <div class="cat-no">02</div>
+        <h3>벽지 · 월아트</h3>
+        <div class="en">Wallpaper · Wall Art</div>
+        <p>공간 전체를 감싸는 대형 패턴. 한 면을 가득 채우는 벽지와 액자형 월아트로 목소리를 방의 분위기로 확장합니다.</p>
+        <div class="cat-items"><span>벽지</span><span>포스터</span><span>패브릭 패널</span><span>액자</span></div>
+        <div class="cat-map">Voice DNA → <b>Pattern · Scale</b> · 대형 반복</div>
+      </div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-txt">
+        <div class="cat-no">03</div>
+        <h3>세라믹 · 도자</h3>
+        <div class="en">Vase · Tableware</div>
+        <p>유약의 표면에 보이스 컬러를 입힌 도자 오브제. 화병과 그릇의 광택과 색이 목소리의 밝기에서 결정됩니다.</p>
+        <div class="cat-items"><span>화병</span><span>그릇</span><span>오브제</span><span>트레이</span></div>
+        <div class="cat-map">Voice DNA → <b>Glaze</b> · 유약 광택·색</div>
+      </div>
+      <div class="cat-img"><img width="1122" height="1402" decoding="async" loading="lazy" src="assets/web/r12.webp" alt="세라믹·도자 — 보이스 패턴 에나멜 머그 스택"></div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-img"><img width="1129" height="1411" decoding="async" loading="lazy" src="assets/web/cat04.png" alt="보이스 패턴 패브릭을 적용한 라운지 체어"/></div>
+      <div class="cat-txt">
+        <div class="cat-no">04</div>
+        <h3>가구</h3>
+        <div class="en">Chair · Table</div>
+        <p>패턴 패널과 마감재로 목소리를 입힌 가구. 의자 등판, 테이블 상판의 표면에 나만의 텍스처가 적용됩니다.</p>
+        <div class="cat-items"><span>의자</span><span>사이드 테이블</span><span>스툴</span><span>패널</span></div>
+        <div class="cat-map">Voice DNA → <b>Form · Surface</b> · 비례·마감</div>
+      </div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-txt">
+        <div class="cat-no">05</div>
+        <h3>조명</h3>
+        <div class="en">Lighting</div>
+        <p>빛으로 번지는 보이스. 셰이드의 패턴과 빛의 세기가 목소리의 강세에서 결정되어, 공간에 분위기를 더합니다.</p>
+        <div class="cat-items"><span>테이블 램프</span><span>펜던트</span><span>무드등</span><span>셰이드</span></div>
+        <div class="cat-map">Voice DNA → <b>Light</b> · 빛의 세기·결</div>
+      </div>
+      <div class="cat-img"><img width="1122" height="1402" decoding="async" loading="lazy" src="assets/web/r13.webp" alt="보이스 패턴 조명 목업" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="sec" data-screen-label="05 Process">
+  <div class="wrap">
+    <div class="eyebrow">05 / How It Works — 목소리에서 사물로</div>
+    <h2>From voice to <em>object.</em></h2>
+    <p class="lead">의류와 동일한 스튜디오에서 출발합니다. 같은 보이스 프로필로 의류와 인테리어를 함께 주문할 수 있습니다.</p>
+    <div class="how-flow">
+      <div class="how-step"><div class="no">01</div><div class="en">VOICE</div><div class="krn">음성 입력</div><div class="ds">마이크에 한 문장을 말해 보이스 프로필을 캡처합니다.</div></div>
+      <div class="how-step"><div class="no">02</div><div class="en">PATTERN</div><div class="krn">패턴 생성</div><div class="ds">Voice DNA가 단 하나의 패턴으로 번역됩니다.</div></div>
+      <div class="how-step"><div class="no">03</div><div class="en">OBJECT</div><div class="krn">오브제 선택</div><div class="ds">쿠션·도자·조명 등 적용할 카테고리를 고릅니다.</div></div>
+      <div class="how-step"><div class="no">04</div><div class="en">PREVIEW</div><div class="krn">배치 미리보기</div><div class="ds">소재와 표면에 패턴을 입혀 공간에 미리 배치합니다.</div></div>
+      <div class="how-step"><div class="no">05</div><div class="en">ORDER</div><div class="krn">주문 제작</div><div class="ds">실물 소품으로 제작해 집으로 배송합니다.</div></div>
+    </div>
+    <p class="note">의류와 인테리어는 하나의 보이스 프로필로 연결됩니다 — <b>같은 목소리</b>의 옷과 공간을 시리즈로 완성하세요.</p>
+  </div>
+</section>
+
+<!-- DROP -->
+<section id="drop" class="sec" data-screen-label="06 New Drop">
+  <div class="wrap">
+    <div class="eyebrow">06 / New Drop — SS26 리빙 셀렉션</div>
+    <h2>SS26 — <em>Soft Bloom</em> Living.</h2>
+    <p class="lead">시즌 컬러 'Soft Bloom'으로 묶인 첫 리빙 드롭. 의류 SS26와 같은 팔레트를 공유합니다.</p>
+    <div class="drop-grid">
+      <div class="drop-card"><div class="img"><img width="2048" height="1161" decoding="async" loading="lazy" src="assets/web/r14.webp" alt="Soft Bloom 쿠션 패턴 — 라이트 그린" /></div><div class="cap"><div class="t">Voice Cushion Set</div><div class="m">Soft Bloom · light green</div><div class="pr">made-to-order</div></div></div>
+      <div class="drop-card"><div class="img"><img width="2048" height="1161" decoding="async" loading="lazy" src="assets/web/r15.webp" alt="Soft Bloom 쿠션 패턴 — 민트" /></div><div class="cap"><div class="t">Bloom Cushion Pair</div><div class="m">Soft Bloom · mint</div><div class="pr">made-to-order</div></div></div>
+      <div class="drop-card"><div class="img"><img width="2048" height="1161" decoding="async" loading="lazy" src="assets/web/r16.webp" alt="Soft Bloom 패턴 — 옷로우" /></div><div class="cap"><div class="t">Voice Bedding</div><div class="m">Soft Bloom · yellow</div><div class="pr">made-to-order</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BAND -->
+<section class="band" data-screen-label="07 Reserve">
+  <div class="wrap">
+    <div class="eyebrow">Reserve — SS26 리빙 드롭 예약</div>
+    <h2><em>Live</em> in your voice.</h2>
+    <p>04 JUN 2026 · 20:00 KST · MADE-TO-ORDER · 의류 보이스 프로필과 함께 주문 가능</p>
+    <form onsubmit="event.preventDefault();alert('예약이 접수되었습니다.');">
+      <input type="email" placeholder="your@email.com — reserve a slot" />
+      <button type="submit">Reserve →</button>
+    </form>
+  </div>
+</section>
+
+<footer data-screen-label="08 Footer">
+  <div class="wrap">
+    <div class="fbig">Wear it. Live in it.</div>
+    <div class="fgrid">
+      <div>
+        <div class="fb">Resona</div>
+        <p>Soft Tech Atelier — 목소리에서 출발한 텍스타일을 입고, 머무는 공간으로. 하나의 Voice DNA, 두 개의 컬렉션.</p>
+      </div>
+      <div class="fcol"><b>Collections</b><a href="Liquid%20Voice%20(6).html">의류 — Wear</a><a href="interior.html">인테리어 — Live</a><a href="index.html">메인으로</a></div>
+      <div class="fcol"><b>Interior</b><a href="#categories">컬렉션</a><a href="#translate">Voice → Space</a><a href="#drop">New Drop</a></div>
+      <div class="fcol"><b>Support</b><a href="#">문의</a><a href="#">FAQ</a><a href="#">배송·제작</a></div>
+    </div>
+    <div class="flegal"><span>© 2026 RESONA LABEL · MADE IN SEONGSU, SEOUL</span><span>Soft Tech Living · Voice → Surface · WIREFRAME</span></div>
+  </div>
+</footer>
+
+<!-- 스튜디오는 최상위 페이지(interior-studio-frame.html)로 이동 — 마이크가 top-level에서 직접 실행되도록 -->
+
+<script>
+/* ── RESONA 음파 워드마크 — 글자 envelope에 따른 vertical bars + 글리치 (의류 사이트와 동일 로직, 인테리어 톤=잉크색) ── */
+(function(){
+  const canvas = document.getElementById('waveCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const liquidEl = document.getElementById('liquidText');
+  let cols = [];
+  let W = 0, H = 0;
+  let baselineY = 0;
+  let dpr = 1;
+  let fontSize = 100;
+
+  const TEXT = 'RESONA';
+  const INK = '26,25,22';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setup(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = canvas.clientWidth, cssH = canvas.clientHeight;
+    if(cssW < 10 || cssH < 10) return;
+    W = Math.floor(cssW * dpr); H = Math.floor(cssH * dpr);
+    canvas.width = W; canvas.height = H;
+    baselineY = H/2;
+
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const o = off.getContext('2d');
+    fontSize = Math.floor(H * 0.78);
+    o.fillStyle = '#fff';
+    o.textAlign = 'center'; o.textBaseline = 'middle';
+    for(let i = 0; i < 10; i++){
+      o.font = '400 ' + fontSize + 'px "Instrument Serif", serif';
+      const m = o.measureText(TEXT);
+      if(m.width <= W * 0.82) break;
+      fontSize = Math.floor(fontSize * 0.92);
+    }
+    o.font = '400 ' + fontSize + 'px "Instrument Serif", serif';
+    o.fillText(TEXT, W/2, H/2);
+
+    const img = o.getImageData(0,0,W,H).data;
+    const sampleStep = Math.max(2, Math.floor(dpr * 2));
+    cols = [];
+    for(let x = 0; x < W; x += sampleStep){
+      let topY = -1, botY = -1;
+      for(let y = 0; y < H; y += 2){
+        const a = img[(y*W + x)*4 + 3];
+        if(a > 120){ if(topY < 0) topY = y; botY = y; }
+      }
+      cols.push({x: x, top: topY, bot: botY});
+    }
+  }
+
+  const POOL = new Float32Array(4096);
+  for(let i = 0; i < POOL.length; i++) POOL[i] = Math.random();
+  function rnd(seed){ return POOL[(seed | 0) & 4095]; }
+
+  function frame(t){
+    if(document.hidden || !canvas.offsetParent){ clearTimeout(frame._s); frame._s=setTimeout(function(){requestAnimationFrame(frame);},500); return; }
+    if(!cols.length){ requestAnimationFrame(frame); return; }
+    ctx.clearRect(0,0,W,H);
+
+    const T = t * 0.001;
+    const cycle = 5.0;
+    const phase = (T % cycle) / cycle;
+    let burst = 0;
+    if(phase > 0.55 && phase < 0.83){
+      const p = (phase - 0.55) / 0.28;
+      burst = Math.sin(p * Math.PI);
+    }
+
+    const textAlpha = Math.max(0, 1 - burst * 1.5);
+    if(liquidEl) liquidEl.style.opacity = textAlpha;
+
+    if(burst < 0.02){ requestAnimationFrame(frame); return; }
+
+    const center = baselineY;
+    const barW = Math.max(1, Math.floor(dpr));
+
+    ctx.fillStyle = 'rgba(' + INK + ',' + (0.10 * burst) + ')';
+    ctx.fillRect(0, center - Math.max(1, dpr/2), W, Math.max(1, dpr));
+
+    const seed = Math.floor(T * 30);
+    for(let i = 0; i < cols.length; i++){
+      const c = cols[i];
+      const r1 = rnd(i * 7 + seed);
+      const r2 = rnd(i * 13 + seed * 3 + 1000);
+      const r3 = rnd(i * 31 + seed * 11 + 2000);
+      let halfH, alpha;
+      if(c.top < 0){
+        if(burst > 0.15 && r3 > 0.88){ halfH = (2 + r1 * 20) * burst; alpha = 0.35 * burst; }
+        else { continue; }
+      } else {
+        const letterHalf = (c.bot - c.top) / 2;
+        let half = letterHalf;
+        const spike = (r2 - 0.5) * letterHalf * 1.0 * burst;
+        const extra = r3 > 0.92 ? (r3 - 0.92) * letterHalf * 3 * burst : 0;
+        half += spike + extra;
+        halfH = Math.max(2, half);
+        alpha = 0.9 * burst;
+        if(burst > 0.4 && r3 < 0.08) alpha *= 0.45;
+      }
+      ctx.fillStyle = 'rgba(' + INK + ',' + alpha + ')';
+      ctx.fillRect(c.x, center - halfH, barW, halfH * 2);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function start(){
+    setup();
+    if(reduced){ if(liquidEl) liquidEl.style.opacity = 1; frame(0); }
+    else { requestAnimationFrame(frame); }
+  }
+  window.addEventListener('resize', function(){ clearTimeout(start._r); start._r = setTimeout(setup, 200); });
+
+  if(document.fonts && document.fonts.ready){
+    document.fonts.load('400 210px "Instrument Serif"').catch(function(){ return null; });
+    document.fonts.ready.then(function(){ start(); });
+  } else {
+    window.addEventListener('load', function(){ start(); });
+  }
+})();
+</script>
+
+<script src="assets/web/scroll-motion.js"></script>
+</body>
+</html>

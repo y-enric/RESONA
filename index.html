@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1a1916"></rect><text x="50" y="58" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#fffbf2" text-anchor="middle">R</text></svg></template>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RESONA — Soft Tech Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --bg:#fffbf2;
+    --ink:#1a1916;
+    --ink-2:rgba(26,25,22,.74);
+    --ink-3:rgba(26,25,22,.5);
+    --line:rgba(26,25,22,.18);
+    --line-2:rgba(26,25,22,.1);
+    --display:'Instrument Serif',serif;
+    --kr:'Pretendard',system-ui,sans-serif;
+    --ph:rgba(26,25,22,.045);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--kr);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+  ::selection{background:var(--ink);color:var(--bg);}
+
+  /* ── placeholder primitive ── */
+  .ph{position:relative;background:var(--ph);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .ph::after{content:"";position:absolute;inset:0;background-image:linear-gradient(135deg,transparent 46%,var(--line-2) 46%,var(--line-2) 54%,transparent 54%);background-size:18px 18px;opacity:.5;}
+  .ph .ph-lbl{position:relative;z-index:1;font-family:var(--kr);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);text-align:center;line-height:1.6;padding:0 18px;background:var(--bg);padding:7px 14px;border:1px solid var(--line);}
+
+  /* ── NAV ── */
+  nav.top{position:fixed;top:0;left:0;right:0;z-index:200;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 34px;background:rgba(255,251,242,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2);}
+  .nav-l{font-family:var(--kr);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);}
+  .brand-mini{font-family:var(--display);font-size:20px;letter-spacing:.28em;text-transform:uppercase;text-align:center;}
+  .nav-r{display:flex;justify-content:flex-end;}
+  .toggle{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;font-family:var(--kr);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;white-space:nowrap;}
+  .toggle a{padding:8px 16px;transition:.2s;color:var(--ink);white-space:nowrap;}
+  .toggle a.on{background:var(--ink);color:var(--bg);}
+  .toggle a:not(.on):hover{background:rgba(26,25,22,.07);}
+
+  /* ── SPLIT HERO ── */
+  .split{display:flex;height:100vh;min-height:620px;width:100%;}
+  .split .half{flex:1 1 33.333%;}
+  .split:hover .half{flex-basis:26%;}
+  .split:hover .half:hover{flex-basis:48%;}
+  .half{position:relative;flex:1 1 50%;transition:flex-basis .6s cubic-bezier(.4,0,.1,1);overflow:hidden;cursor:pointer;border-right:1px solid var(--line);}
+  .half:last-child{border-right:0;}
+  .split:hover .half{flex-basis:38%;}
+  .split:hover .half:hover{flex-basis:62%;}
+  .half-ph{position:absolute;inset:0;background:var(--ph);}
+  .half-ph img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;}
+  .half-ph--img::after{display:none;}
+  .half-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,251,242,.66) 0%,rgba(255,251,242,.22) 42%,rgba(255,251,242,.02) 68%),linear-gradient(0deg,rgba(255,251,242,.4) 0%,rgba(255,251,242,0) 26%);z-index:1;}
+  .half-ph::after{content:"";position:absolute;inset:0;background-image:linear-gradient(135deg,transparent 47%,var(--line-2) 47%,var(--line-2) 53%,transparent 53%);background-size:26px 26px;opacity:.6;}
+  .half-tag{position:absolute;top:96px;left:46px;z-index:3;font-family:var(--kr);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;}
+  .half-mid{position:absolute;left:46px;right:46px;top:50%;transform:translateY(-50%);z-index:3;}
+  .half-mid .ph-note{display:inline-block;font-family:var(--kr);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);border:1px dashed var(--line);padding:6px 12px;margin-bottom:26px;}
+  .half-mid h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(40px,5vw,76px);line-height:.98;letter-spacing:-.01em;}
+  .half-mid .kr{font-family:var(--kr);font-size:13px;line-height:1.85;color:var(--ink-2);max-width:340px;margin-top:22px;}
+  .half-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;max-width:380px;}
+  .half-cats span{font-family:var(--kr);font-size:10.5px;letter-spacing:.04em;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:var(--bg);}
+  .half-enter{position:absolute;bottom:64px;left:46px;z-index:3;display:inline-flex;align-items:center;gap:12px;font-family:var(--kr);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;padding:15px 30px;border-radius:999px;border:1px solid var(--ink);background:var(--bg);transition:.25s;}
+  .half:hover .half-enter{background:var(--ink);color:var(--bg);}
+  .half-enter .ar{transition:.25s;}
+  .half--collab .half-scrim{background:linear-gradient(90deg,rgba(13,11,20,.72) 0%,rgba(13,11,20,.34) 46%,rgba(13,11,20,.1) 72%),linear-gradient(0deg,rgba(13,11,20,.5) 0%,rgba(13,11,20,0) 55%);}
+  .half--collab .half-mid h2,.half--collab .half-mid .kr{color:#efe9f5;}
+  .half--collab .half-cats span{color:rgba(239,233,245,.82);border-color:rgba(239,233,245,.3);background:rgba(13,11,20,.35);}
+  .half--collab .half-enter{background:rgba(13,11,20,.55);border-color:rgba(239,233,245,.4);color:#efe9f5;}
+  .half--collab:hover .half-enter{background:#efe9f5;color:#0d0b14;}
+  .half:hover .half-enter .ar{transform:translateX(5px);}
+
+  /* center wordmark over the divide */
+  .split-mark{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none;padding:92px 90px 46px;}
+  .split-mark::before{content:"";position:absolute;inset:60px -40px 0;background:radial-gradient(ellipse 62% 66% at 50% 46%,rgba(255,251,242,.94) 0%,rgba(255,251,242,.78) 44%,rgba(255,251,242,0) 72%);filter:blur(2px);z-index:-1;}
+  .split-mark .wm{font-family:var(--display);font-size:clamp(44px,5.2vw,82px);letter-spacing:.3em;text-transform:uppercase;text-indent:.3em;line-height:1;text-shadow:0 1px 22px rgba(255,251,242,.9);}
+  .split-mark .tl{font-family:var(--display);font-style:italic;font-size:14px;color:var(--ink-2);margin-top:4px;}
+  .scrollcue{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:6;font-family:var(--kr);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;}
+  .scrollcue .ln{width:1px;height:30px;background:var(--line);animation:cue 2s ease-in-out infinite;}
+  @keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ── SECTIONS ── */
+  .wrap{max-width:1240px;margin:0 auto;padding:0 34px;}
+  .eyebrow{font-family:var(--kr);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:10px;align-items:center;margin-bottom:34px;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--ink-3);}
+
+  /* brand intro */
+  #intro{padding:140px 0 110px;}
+  .intro-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:start;}
+  .intro-grid h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(48px,6.4vw,100px);line-height:1;letter-spacing:-.01em;}
+  .intro-grid .body{font-size:15px;line-height:1.95;color:var(--ink);max-width:520px;}
+  .intro-grid .body p+p{margin-top:18px;}
+  .intro-grid .body strong{font-weight:600;}
+  .intro-grid .body em{font-family:var(--display);font-style:italic;font-size:1.08em;}
+
+  .values{display:grid;grid-template-columns:repeat(4,1fr);margin-top:78px;border-top:1px solid var(--line);}
+  .value{padding:34px 22px 28px;border-right:1px solid var(--line);min-height:250px;}
+  .value:last-child{border-right:0;}
+  .value .n{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);}
+  .value h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:28px;line-height:1.1;margin-top:18px;min-height:62px;}
+  .value p{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin-top:14px;}
+
+  /* shared sections (why / how / motifs / color) */
+  .sec{padding:110px 0;border-top:1px solid var(--line);}
+  .sec h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(40px,5.5vw,84px);line-height:1;}
+  .sec .lead{font-size:14px;line-height:1.85;color:var(--ink-2);max-width:640px;margin-top:18px;}
+  .sec .note{font-size:12.5px;line-height:1.8;color:var(--ink);margin-top:28px;padding-left:18px;border-left:2px solid var(--ink);max-width:740px;}
+  .sec .note b{font-weight:600;}
+
+  /* why voice table */
+  .vtable{width:100%;border-collapse:collapse;border-top:1px solid var(--ink);margin-top:46px;}
+  .vtable th,.vtable td{padding:16px 12px;text-align:center;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-2);}
+  .vtable th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:500;}
+  .vtable td.cand{text-align:left;font-size:13px;color:var(--ink);font-weight:500;}
+  .vtable .dot{font-size:14px;line-height:1;}
+  .vtable tr.voice{background:var(--ink);}
+  .vtable tr.voice td{color:var(--bg);border-bottom-color:rgba(255,255,255,.15);}
+  .vtable tr.voice td.cand{color:var(--bg);font-weight:600;}
+  .vtable tr.voice .dot{color:#fff;}
+  .vlegend{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:10.5px;color:var(--ink-3);}
+  .vlegend span{display:inline-flex;align-items:center;gap:6px;}
+  .dna-head{margin-top:84px;margin-bottom:28px;}
+  .dna-head .eyb{font-size:11px;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;margin-bottom:12px;}
+  .dna-head h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1;}
+  .dna{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);}
+  .dna-c{padding:26px 20px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .dna-c .idx{font-size:11px;letter-spacing:.1em;color:var(--ink-3);}
+  .dna-c .en{font-family:var(--display);font-style:italic;font-size:23px;margin-top:16px;line-height:1;}
+  .dna-c .kr{font-size:12.5px;font-weight:600;margin-top:7px;}
+  .dna-c .ds{font-size:11px;color:var(--ink-3);margin-top:9px;line-height:1.55;}
+
+  /* how it works */
+  .how-flow{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);margin-top:46px;}
+  .how-step{padding:30px 20px 38px;border-right:1px solid var(--line);}
+  .how-step:last-child{border-right:0;}
+  .how-step .no{font-size:40px;font-weight:300;color:var(--line);line-height:1;}
+  .how-step .en{font-size:12px;font-weight:700;letter-spacing:.14em;margin-top:16px;}
+  .how-step .krn{font-size:11px;color:var(--ink-3);margin-top:4px;}
+  .how-step .ds{font-size:11.5px;color:var(--ink-2);line-height:1.7;margin-top:14px;}
+
+  /* motifs */
+  .mo-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:46px;}
+  .mo-card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 0 24px;}
+  .mo-chip{aspect-ratio:1/1;border-bottom:1px solid var(--line);overflow:hidden;}
+  .mo-chip img{width:100%;height:100%;object-fit:cover;display:block;}
+  .mo-card .lbl{padding:18px 18px 0;}
+  .mo-card .en{font-family:var(--display);font-style:italic;font-size:22px;line-height:1;}
+  .mo-card .krl{font-size:11px;letter-spacing:.04em;color:var(--ink-3);margin-top:7px;}
+  .mo-card .ds{font-size:11.5px;color:var(--ink-2);line-height:1.6;padding:12px 18px 0;}
+
+  /* color logic */
+  .flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:42px;font-family:var(--kr);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);}
+  .flow b{font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 18px;}
+  .flow .ar{color:var(--ink-3);}
+  .co-rule{border-top:1px solid var(--ink);padding:28px 0;display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;}
+  .co-rule:first-of-type{margin-top:46px;}
+  .co-rule:last-of-type{border-bottom:1px solid var(--line);}
+  .co-rule .map{font-family:var(--display);font-style:italic;font-size:25px;line-height:1.1;}
+  .co-rule .subr{font-size:11px;letter-spacing:.08em;color:var(--ink-3);margin-top:8px;text-transform:uppercase;}
+  .co-bar{height:52px;border-radius:3px;}
+  .co-bar.hue{background:linear-gradient(90deg,#6c6fd8,#4fa8d8,#5fd8a8,#e8d24a,#f0792b,#e63a8a,#9d5bd2);}
+  .co-bar.depth{background:linear-gradient(90deg,#f3eef8,#d8c8ec,#a98fd0,#6c4ab6,#3a2470);}
+  .co-ends{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-3);margin-top:8px;}
+  .co-season{margin-top:60px;}
+  .co-season .eyb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px;}
+  .co-season h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(28px,3.5vw,44px);line-height:1;margin-bottom:24px;}
+  .co-seasons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .co-scard{border:1px solid var(--line);}
+  .co-scard .sw{height:118px;}
+  .co-scard.s1 .sw{background:linear-gradient(135deg,#ffd9ec,#cfe3ff,#d6fff0,#fff3d6);}
+  .co-scard.s2 .sw{background:linear-gradient(135deg,#6b6480,#4a5a6e,#7a6e62,#3a3650);}
+  .co-scard.s3 .sw{background:linear-gradient(135deg,#ff4d9d,#7c4dff,#00e0c0,#ffe83d);}
+  .co-scard .cap{padding:14px 16px 16px;}
+  .co-scard .cap b{display:block;font-size:13px;font-weight:600;}
+  .co-scard .cap span{font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;}
+
+  /* two collections */
+  #two{padding:110px 0 40px;border-top:1px solid var(--line);}
+  #two h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(40px,5.5vw,84px);line-height:1;margin-bottom:14px;}
+  #two .lead{font-size:14px;line-height:1.85;color:var(--ink-2);max-width:620px;}
+  .colpair{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px;}
+  .colcard{border:1px solid var(--line);display:flex;flex-direction:column;}
+  .colcard .img{aspect-ratio:16/10;overflow:hidden;}
+  .colcard .meta{padding:30px 30px 34px;}
+  .colcard .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);}
+  .colcard h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:42px;line-height:1;margin-top:14px;}
+  .colcard p{font-size:13px;line-height:1.8;color:var(--ink-2);margin-top:16px;}
+  .colcard .clist{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;}
+  .colcard .clist span{font-size:10.5px;letter-spacing:.03em;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;}
+  .colcard .go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:14px 28px;border-radius:999px;border:1px solid var(--ink);transition:.25s;align-self:flex-start;}
+  .colcard .go:hover{background:var(--ink);color:var(--bg);}
+
+  /* footer */
+  footer{margin-top:90px;border-top:1px solid var(--ink);padding:70px 0 50px;}
+  .fbig{font-family:var(--display);font-style:italic;font-size:clamp(40px,7vw,96px);line-height:1;text-align:center;margin-bottom:60px;}
+  .fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px;}
+  .fgrid .fb{font-family:var(--display);font-size:22px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;}
+  .fgrid p{font-size:12.5px;line-height:1.8;color:var(--ink-2);max-width:300px;}
+  .fcol b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px;font-weight:600;}
+  .fcol a{display:block;font-size:13px;color:var(--ink-2);margin-bottom:9px;}
+  .fcol a:hover{color:var(--ink);}
+  .flegal{display:flex;justify-content:space-between;margin-top:54px;padding-top:22px;border-top:1px solid var(--line-2);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);}
+
+  @media (max-width:900px){
+    .split{flex-direction:column;height:auto;}
+    .half{min-height:78vh;border-right:0;border-bottom:1px solid var(--line);}
+    .split:hover .half,.split:hover .half:hover{flex-basis:auto;}
+    .split-mark{padding-top:96px;}
+    .intro-grid,.colpair,.colpair{grid-template-columns:1fr;gap:40px;}
+    .values{grid-template-columns:1fr 1fr;}
+    .value:nth-child(2n){border-right:0;}
+    .dna{grid-template-columns:1fr 1fr;}
+    .how-flow{grid-template-columns:1fr 1fr;}
+    .how-step{border-bottom:1px solid var(--line);}
+    .mo-grid{grid-template-columns:1fr 1fr;}
+    .co-rule{grid-template-columns:1fr;gap:16px;}
+    .co-seasons{grid-template-columns:1fr;}
+    .fgrid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 18px;}
+    .half{min-height:62vh;}
+    .split-mark{padding:64px 24px 30px;}
+    .values,.dna,.how-flow,.mo-grid,.fgrid{grid-template-columns:1fr;}
+    .value:nth-child(n){border-right:0;}
+    .how-step{border-right:0;}
+    .flegal{flex-direction:column;gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 상단바 제거됨 (메인 게이트웨이는 풀블리드) -->
+
+<!-- ════ SPLIT GATEWAY ════ -->
+<div id="top" class="split" data-screen-label="00 Gateway">
+  <a class="half" href="Liquid%20Voice%20(6).html" data-screen-label="00 의류 진입">
+    <div class="half-ph half-ph--img"><img width="1122" height="1402" decoding="async" loading="lazy" src="assets/web/r01.webp" alt="보이스 텍스타일 의류 룩북" /><div class="half-scrim"></div></div>
+    <div class="half-mid">
+      <h2>Wear<br/>your voice.</h2>
+      <p class="kr">목소리에서 생성된 텍스타일을 실제 원단과 옷으로 입는 컬렉션. 자카드·디지털 텍스타일 기반의 커스텀 웨어.</p>
+      <div class="half-cats"><span>아우터</span><span>니트</span><span>셔츠</span><span>스카프</span><span>홈웨어</span><span>커스텀 오더</span></div>
+    </div>
+    <span class="half-enter">Enter 의류 <span class="ar">→</span></span>
+  </a>
+
+  <a class="half" href="interior.html" data-screen-label="00 인테리어 진입">
+    <div class="half-ph half-ph--img"><img width="1122" height="1402" decoding="async" loading="lazy" src="assets/web/r02.webp" alt="보이스 패턴 핑크 침대 리빙" style="object-position:center 62%;transform:scaleX(-1);" /><div class="half-scrim"></div></div>
+    <div class="half-mid">
+      <h2>Live<br/>in your voice.</h2>
+      <p class="kr">같은 Voice DNA를 공간의 표면과 사물로 옮긴 컬렉션. 패브릭·세라믹·조명까지, 목소리가 머무는 집.</p>
+      <div class="half-cats"><span>쿠션·패브릭</span><span>벽지·월아트</span><span>세라믹·도자</span><span>가구</span><span>조명</span></div>
+    </div>
+    <span class="half-enter">Enter 인테리어 <span class="ar">→</span></span>
+  </a>
+
+  <div class="split-mark">
+    <div class="wm">Resona</div>
+    <div class="tl">— Create your design with your voice. —</div>
+  </div>
+  <div class="scrollcue"></div>
+</div>
+
+<!-- ════ BRAND INTRO ════ -->
+<section id="intro" data-screen-label="A About">
+  <div class="wrap">
+    <div class="intro-grid">
+      <div><h2>Create with your <em>voice.</em></h2></div>
+      <div class="body">
+        <p>RESONA는 사람의 목소리를 <strong>Voice DNA</strong>로 분석해, 세상에 단 하나뿐인 텍스타일디자인을 생성하는 커스텀 텍스타일 브랜드입니다. 음높이·밝기·변동성·호흡·강세 다섯 특징이 데이터로 분해되어, 두 번 다시 만들어지지 않는 단 하나의 패턴이 됩니다.</p>
+        <p>화면 속 이미지에 머물지 않습니다. 생성된 텍스타일은 <strong>입는 옷</strong>으로, 그리고 <strong>머무는 공간</strong>으로 구현됩니다. 기술을 차가운 도구가 아닌 감성의 언어로 사용하는 <em>Soft Tech.</em></p>
+        <p>이제 RESONA는 하나의 엔진에서 두 개의 컬렉션으로 확장합니다 — 몸을 감싸는 <strong>의류</strong>, 그리고 삶을 감싸는 <strong>인테리어.</strong></p>
+      </div>
+    </div>
+
+    <div class="values">
+      <div class="value"><div class="n">Value · 01</div><h3>Never<br/>Repeated.</h3><p>고유한 목소리 특성을 반영해, 단 한 번만 생성되는 유일한 디자인을 제공합니다.</p></div>
+      <div class="value"><div class="n">Value · 02</div><h3>Emotion<br/>as Data.</h3><p>목소리 데이터를 분석하고 디자인 프로세스에 반영해, 일관된 결과물을 구현합니다.</p></div>
+      <div class="value"><div class="n">Value · 03</div><h3>Soft Tech<br/>Surface.</h3><p>음성의 특징을 감각적으로 해석해 시각적 패턴과 표면으로 구현합니다.</p></div>
+      <div class="value"><div class="n">Value · 04</div><h3>Beyond<br/>the Screen.</h3><p>화면을 넘어 실제 원단·제품·공간으로 제작되어 입고 머물 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 03 WHY VOICE ════ -->
+<section id="why" class="sec" data-screen-label="B Why Voice">
+  <div class="wrap">
+    <h2>Why <em>voice?</em></h2>
+    <p class="lead">개인 데이터로 쓸 수 있는 다섯 후보를 <strong>유일성 · 감정표현 · 접근성 · 비언어성</strong> 네 기준으로 비교했습니다. 목소리만이 네 가지를 모두 충족합니다. 이 엔진은 의류와 인테리어 두 컬렉션에 동일하게 적용됩니다.</p>
+    <table class="vtable">
+      <thead>
+        <tr><th style="text-align:left;">후보</th><th>유일성</th><th>감정 표현</th><th>접근성</th><th>비언어성</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="cand">지문 / 홍채</td><td><span class="dot">◐</span></td><td><span class="dot">○</span></td><td><span class="dot">◐</span></td><td><span class="dot">◐</span></td></tr>
+        <tr><td class="cand">DNA / 유전자</td><td><span class="dot">●</span></td><td><span class="dot">○</span></td><td><span class="dot">○</span></td><td><span class="dot">◐</span></td></tr>
+        <tr><td class="cand">필체 / 서명</td><td><span class="dot">◐</span></td><td><span class="dot">○</span></td><td><span class="dot">◐</span></td><td><span class="dot">◐</span></td></tr>
+        <tr><td class="cand">표정 / 얼굴</td><td><span class="dot">◐</span></td><td><span class="dot">◐</span></td><td><span class="dot">◐</span></td><td><span class="dot">◐</span></td></tr>
+        <tr class="voice"><td class="cand">목소리 · VOICE</td><td><span class="dot">●</span></td><td><span class="dot">●</span></td><td><span class="dot">●</span></td><td><span class="dot">●</span></td></tr>
+      </tbody>
+    </table>
+    <div class="vlegend">
+      <span><span class="dot">●</span> 강함 · 매우 높음</span>
+      <span><span class="dot">◐</span> 보통 · 높음</span>
+      <span><span class="dot">○</span> 약함 · 없음 · 낮음</span>
+    </div>
+    <p class="note">마이크 하나면 누구나 즉시 고유한 디자인을 만들 수 있습니다. RESONA는 음성 데이터의 다섯 가지 핵심 특징을 <b>Voice DNA</b>로 정의하고, 생성 규칙에 적용합니다.</p>
+
+    <div class="dna-head">
+      <div class="eyb">Voice DNA · 5 Core Features</div>
+      <h3>다섯 특징값으로 짠 <em>당신의 데이터.</em></h3>
+    </div>
+    <div class="dna">
+      <div class="dna-c"><div class="idx">01</div><div class="en">Pitch</div><div class="kr">음높이</div><div class="ds">기본 주파수</div></div>
+      <div class="dna-c"><div class="idx">02</div><div class="en">Brightness</div><div class="kr">밝기</div><div class="ds">음색의 명도</div></div>
+      <div class="dna-c"><div class="idx">03</div><div class="en">Variance</div><div class="kr">변동성</div><div class="ds">음정의 흔들림</div></div>
+      <div class="dna-c"><div class="idx">04</div><div class="en">Breath</div><div class="kr">호흡</div><div class="ds">무성 구간 비율</div></div>
+      <div class="dna-c"><div class="idx">05</div><div class="en">Energy</div><div class="kr">강세</div><div class="ds">음압 · 강도</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ 04 HOW IT WORKS ════ -->
+<section id="how" class="sec" data-screen-label="C How It Works">
+  <div class="wrap">
+    <h2>From voice to <em>surface.</em></h2>
+    <p class="lead">서버도 계정도 없이, 마이크 하나면 즉시 작동합니다. 음성 분석과 화면은 Python으로, 디자인 생성은 Claude로 직접 코딩한 웹 스튜디오 프로그램입니다.</p>
+    <div class="how-flow">
+      <div class="how-step"><div class="no">01</div><div class="en">VOICE</div><div class="krn">음성 입력</div><div class="ds">마이크에 대고 한 문장을 말합니다.</div></div>
+      <div class="how-step"><div class="no">02</div><div class="en">ANALYZE</div><div class="krn">5축 분석</div><div class="ds">음높이·밝기·변동성·호흡·강세를 수치로 추출합니다.</div></div>
+      <div class="how-step"><div class="no">03</div><div class="en">MOTIF</div><div class="krn">모티프 매칭</div><div class="ds">수치를 4종 텍스처 모티프 중 하나로 연결합니다.</div></div>
+      <div class="how-step"><div class="no">04</div><div class="en">DESIGN</div><div class="krn">디자인 생성</div><div class="ds">생성형 시스템으로 나만의 패턴·표면을 만듭니다.</div></div>
+      <div class="how-step"><div class="no">05</div><div class="en">APPLY</div><div class="krn">제품 적용</div><div class="ds">의류 또는 인테리어 제품으로 주문 제작합니다.</div></div>
+    </div>
+    <p class="note">이 다섯 단계는 단순한 데이터가 아니라, 사용자의 목소리에서 출발해 실제 입을 수 있는 옷과 머무는 공간으로 이어집니다.</p>
+  </div>
+</section>
+
+<!-- ════ 05 TEXTURE MOTIFS ════ -->
+<section id="motifs" class="sec" data-screen-label="D Motifs">
+  <div class="wrap">
+    <h2>Four <em>textures.</em></h2>
+    <p class="lead">Voice DNA는 사용자의 데이터를 기반으로 표면의 질감 방향을 결정합니다. 목소리의 결이 곧 표면의 결이 됩니다.</p>
+    <div class="mo-grid">
+      <div class="mo-card"><div class="mo-chip"><img width="3488" height="2084" decoding="async" loading="lazy" src="assets/web/r03.webp" alt="Glass Bubble 핑크 보이스 패턴" /></div><div class="lbl"><div class="en">Glass Bubble</div><div class="krl">유리 기포 · 투명 · 가벼움</div></div><div class="ds">맑고 높고 가벼운 목소리 → 투명한 표면</div></div>
+      <div class="mo-card"><div class="mo-chip"><img width="2048" height="1161" decoding="async" loading="lazy" src="assets/web/r04.webp" alt="Jelly 노란색 보이스 패턴" /></div><div class="lbl"><div class="en">Jelly</div><div class="krl">젤리 · 탱탱 · 부드러움</div></div><div class="ds">부드럽고 안정적인 목소리 → 말랑한 결</div></div>
+      <div class="mo-card"><div class="mo-chip"><img width="4866" height="2872" decoding="async" loading="lazy" src="assets/web/r05.webp" alt="Oil Drop 그린 보이스 패턴" /></div><div class="lbl"><div class="en">Oil Drop</div><div class="krl">오일 드롭 · 묵직 · 집중</div></div><div class="ds">낮고 묵직한 목소리 → 깊은 무늬</div></div>
+      <div class="mo-card"><div class="mo-chip"><img width="4866" height="2872" decoding="async" loading="lazy" src="assets/web/r06.webp" alt="Iridescent 분광 보이스 패턴" /></div><div class="lbl"><div class="en">Iridescent</div><div class="krl">이리데슨트 · 빛 분광 · 역동</div></div><div class="ds">변화가 많은 목소리 → 화려한 분광 표면</div></div>
+    </div>
+    <p class="note">매칭 규칙 — <b>Oil Drop</b> Pitch 160Hz·Brightness 0.35 이하 · <b>Jelly</b> Pitch 160–240Hz·Brightness 0.35–0.65 · <b>Glass Bubble</b> Pitch 240Hz·Brightness 0.65 이상. <b>변동성(Variance)이 높으면</b> 위치를 무시하고 Iridescent가 최우선 적용됩니다.</p>
+  </div>
+</section>
+
+<!-- ════ 06 COLOR LOGIC ════ -->
+<section id="color" class="sec" data-screen-label="E Color Logic">
+  <div class="wrap">
+    <h2>Pitch is hue. <em>dB is depth.</em></h2>
+    <p class="lead">목소리의 높낮이가 '색'을, 소리의 세기가 '진하기'를 결정합니다. 규칙은 고정하고 시즌 톤만 바꿔 일관성과 확장성을 함께 가져갑니다.</p>
+    <div class="co-rule">
+      <div><div class="map">PITCH → HUE</div><div class="subr">음높이 → 색상</div></div>
+      <div><div class="co-bar hue"></div><div class="co-ends"><span>낮음 · 저주파</span><span>높음 · 고주파</span></div></div>
+    </div>
+    <div class="co-rule">
+      <div><div class="map">dB → SAT · VALUE</div><div class="subr">데시벨 → 채도 · 명도</div></div>
+      <div><div class="co-bar depth"></div><div class="co-ends"><span>작게 · 약하게</span><span>크게 · 강하게</span></div></div>
+    </div>
+    <div class="co-season">
+      <div class="eyb">Seasonal Color Concept</div>
+      <h3>One rule, <em>every season.</em></h3>
+      <div class="co-seasons">
+        <div class="co-scard s1"><div class="sw"></div><div class="cap"><b>Soft Bloom</b><span>SS26 · NOW</span></div></div>
+        <div class="co-scard s2"><div class="sw"></div><div class="cap"><b>Deep Mute</b><span>FW26</span></div></div>
+        <div class="co-scard s3"><div class="sw"></div><div class="cap"><b>Neon Pop</b><span>SS27</span></div></div>
+      </div>
+    </div>
+    <p class="note">코딩에선 음높이 숫자를 '색상값'으로, 소리 세기 숫자를 '진하기(채도·명도)'로 바꾸는 색 변환식을 만들어 색을 자동으로 측정합니다.</p>
+    <div class="flow">
+      <b>Voice</b><span class="ar">→</span><b>Voice DNA</b><span class="ar">→</span><b>Pattern</b><span class="ar">→</span><b>의류 / 인테리어</b><span class="ar">→</span><b>Order</b>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TWO COLLECTIONS ════ -->
+<section id="two" data-screen-label="C Two Collections">
+  <div class="wrap">
+    <h2>One voice, <em>two worlds.</em></h2>
+    <p class="lead">같은 Voice DNA가 두 갈래로 흐릅니다. 입는 <strong>의류</strong>와 머무는 <strong>인테리어</strong> — 위 메뉴에서 언제든 전환할 수 있습니다.</p>
+
+    <div class="colpair">
+      <a class="colcard" href="Liquid%20Voice%20(6).html">
+        <div class="img"><img width="1086" height="1448" decoding="async" loading="lazy" src="assets/web/r07.webp" alt="의류 컴렉션 대표컷" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;"></div>
+        <div class="meta">
+          <div class="tag">Collection 01 — Wear</div>
+          <h3>의류</h3>
+          <p>목소리에서 출발한 텍스타일을 실제 원단과 옷으로 구현하는 커스텀 웨어. 패턴 랩에서 직접 생성하고, 도식화로 입혀보고, 실물로 주문합니다.</p>
+          <div class="clist"><span>아우터</span><span>니트</span><span>셔츠</span><span>스카프</span><span>홈웨어</span><span>패턴 랩 스튜디오</span></div>
+          <span class="go">의류 사이트로 →</span>
+        </div>
+      </a>
+
+      <a class="colcard" href="interior.html">
+        <div class="img"><img width="1034" height="1521" decoding="async" loading="lazy" src="assets/web/r08.webp" alt="인테리어 컬렉션 대표컷" style="width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block;"></div>
+        <div class="meta">
+          <div class="tag">Collection 02 — Live</div>
+          <h3>인테리어</h3>
+          <p>같은 패턴을 공간의 표면과 사물로 옮긴 리빙 컬렉션. 패브릭의 결, 도자의 유약, 조명의 빛으로 목소리가 집 안에 머뭅니다.</p>
+          <div class="clist"><span>쿠션·패브릭</span><span>벽지·월아트</span><span>세라믹·도자</span><span>가구</span><span>조명</span></div>
+          <span class="go">인테리어 사이트로 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbig">Wear it. Live in it.</div>
+    <div class="fgrid">
+      <div>
+        <div class="fb">Resona</div>
+        <p>Soft Tech Atelier — 목소리에서 출발한 텍스타일을 입고, 머무는 공간으로. 하나의 Voice DNA, 두 개의 컬렉션.</p>
+      </div>
+      <div class="fcol"><b>Collections</b><a href="Liquid%20Voice%20(6).html">의류 — Wear</a><a href="interior.html">인테리어 — Live</a></div>
+      <div class="fcol"><b>Brand</b><a href="#intro">브랜드 철학</a><a href="#why">Voice DNA</a><a href="#two">두 컬렉션</a></div>
+      <div class="fcol"><b>Support</b><a href="#">문의</a><a href="#">FAQ</a><a href="#">Studio</a></div>
+    </div>
+    <div class="flegal"><span>© 2026 RESONA LABEL · MADE IN SEONGSU, SEOUL</span><span>Soft Tech Atelier · Voice → Surface</span></div>
+  </div>
+</footer>
+
+
+<style id="perfWillChange">.half{will-change:transform;}</style>
+<script src="assets/web/scroll-motion.js"></script>
+</body>
+</html>
